@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Notify - Cashier</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#101827;color:white;min-height:100vh}
+header{padding:20px;background:#1b283a;border-bottom:1px solid #33445b;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:19px;font-weight:bold;direction:ltr}
+.logo span{color:#36d399}
+.back{color:#36d399;text-decoration:none;font-size:14px}
+main{max-width:1000px;margin:auto;padding:25px 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#9eabbc;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}
+.stat{background:#1b283a;border:1px solid #33445b;padding:18px;border-radius:14px}
+.stat span{display:block;color:#9eabbc;font-size:13px;margin-bottom:10px}
+.stat strong{font-size:25px}
+.orders{display:flex;flex-direction:column;gap:15px}
+.order{background:#1b283a;border:1px solid #33445b;padding:20px;border-radius:16px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}
+.number{font-size:21px;font-weight:bold}
+.status{font-size:12px;padding:7px 12px;border-radius:20px;background:#493d20;color:#ffd36b}
+.status.ready{background:#164b3a;color:#54e6ae}
+.status.done{background:#344054;color:#c5ced9}
+.details{color:#aab5c5;line-height:2;font-size:14px;margin-bottom:16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+.ready-btn{background:#36d399;color:#10251f}
+.done-btn{background:#33445b;color:white}
+button:disabled{opacity:.4;cursor:not-allowed}
+.empty{text-align:center;color:#9eabbc;padding:35px}
+@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">RESTAURANT <span>NOTIFY</span></div>
+  <a class="back" href="index.html">الصفحة الرئيسية</a>
+</header>
+
+<main>
+  <h1>واجهة الكاشي 🧾</h1>
+  <p class="subtitle">إدارة ومتابعة الكوموندات</p>
+
+  <section class="stats">
+    <div class="stat"><span>كوموندات جديدة</span><strong id="newCount">2</strong></div>
+    <div class="stat"><span>جاهزة للاستلام</span><strong id="readyCount">0</strong></div>
+    <div class="stat"><span>تم استلامها</span><strong id="doneCount">0</strong></div>
+  </section>
+
+  <section class="orders" id="orders">
+
+    <article class="order" data-status="new">
+      <div class="top">
+        <div class="number">كوموند #025</div>
+        <span class="status">جديدة</span>
+      </div>
+      <div class="details">
+        <div>👤 الحريف: Mohamed</div>
+        <div>📞 الهاتف: 20 123 456</div>
+        <div>🛍️ الطلب: 2 قهوة + 1 عصير</div>
+      </div>
+      <div class="actions">
+        <button class="ready-btn" onclick="markReady(this)">جاهزة</button>
+        <button class="done-btn" onclick="markCollected(this)" disabled>استلمت</button>
+      </div>
+    </article>
+
+    <article class="order" data-status="new">
+      <div class="top">
+        <div class="number">كوموند #026</div>
+        <span class="status">جديدة</span>
+      </div>
+      <div class="details">
+        <div>👤 الحريف: Ahmed</div>
+        <div>📞 الهاتف: 22 456 789</div>
+        <div>🛍️ الطلب: 1 ساندويتش + 1 ماء</div>
+      </div>
+      <div class="actions">
+        <button class="ready-btn" onclick="markReady(this)">جاهزة</button>
+        <button class="done-btn" onclick="markCollected(this)" disabled>استلمت</button>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<script>
+function updateStats(){
+  const orders=[...document.querySelectorAll('.order')];
+  document.getElementById('newCount').textContent=
+    orders.filter(o=>o.dataset.status==='new').length;
+  document.getElementById('readyCount').textContent=
+    orders.filter(o=>o.dataset.status==='ready').length;
+  document.getElementById('doneCount').textContent=
+    orders.filter(o=>o.dataset.status==='done').length;
+}
+
+function markReady(button){
+  const order=button.closest('.order');
+  if(order.dataset.status!=='new')return;
+  order.dataset.status='ready';
+  order.querySelector('.status').textContent='جاهزة';
+  order.querySelector('.status').className='status ready';
+  button.disabled=true;
+  order.querySelector('.done-btn').disabled=false;
+  updateStats();
+}
+
+function markCollected(button){
+  const order=button.closest('.order');
+  if(order.dataset.status!=='ready')return;
+  order.dataset.status='done';
+  order.querySelector('.status').textContent='تم الاستلام';
+  order.querySelector('.status').className='status done';
+  button.disabled=true;
+  updateStats();
+}
+
+updateStats();
+</script>
+</body>
+</html>
