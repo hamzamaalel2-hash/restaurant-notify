@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Notify</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #101827;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 24px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #293548;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      direction: ltr;
+    }
+
+    .logo span {
+      color: #36d399;
+    }
+
+    .status {
+      color: #36d399;
+      font-size: 13px;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1050px;
+      margin: auto;
+      padding: 65px 22px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      color: #36d399;
+      background: #183b39;
+      padding: 9px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: #36d399;
+    }
+
+    .description {
+      color: #aab5c5;
+      font-size: 16px;
+      line-height: 1.9;
+      max-width: 600px;
+      margin: 0 auto 45px;
+    }
+
+    .interfaces {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      text-align: right;
+    }
+
+    .card {
+      background: #1b283a;
+      border: 1px solid #33445b;
+      border-radius: 20px;
+      padding: 30px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #36d399;
+    }
+
+    .icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: #24463f;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      margin-bottom: 22px;
+    }
+
+    .card h2 {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #aab5c5;
+      line-height: 1.8;
+      min-height: 55px;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      background: #36d399;
+      color: #10251f;
+      font-weight: bold;
+      padding: 14px;
+      border-radius: 11px;
+    }
+
+    .btn:hover {
+      background: #54e6ae;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #718096;
+      font-size: 12px;
+      border-top: 1px solid #293548;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 20px;
+      }
+
+      main {
+        padding: 45px 18px;
+      }
+
+      .interfaces {
+        grid-template-columns: 1fr;
+      }
+
+      .card p {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">RESTAURANT <span>NOTIFY</span></div>
+    <div class="status">● نظام الإشعارات</div>
+  </header>
+
+  <main>
+    <div class="tag">نظام ذكي للمطاعم والمقاهي</div>
+
+    <h1>مرحبا بيك في <span>Restaurant Notify</span></h1>
+
+    <p class="description">
+      نظّم كومونداتك، علّم حرفاءك وقت تكون جاهزة،
+      وخليهم يستلمو طلباتهم بسهولة ومن غير انتظار.
+    </p>
+
+    <div class="interfaces">
+
+      <section class="card">
+        <div class="icon">🧾</div>
+        <h2>واجهة الكاشي</h2>
+        <p>
+          استقبال الكوموندات، متابعة تحضيرها،
+          والإعلام بجاهزيتها وتأكيد استلامها.
+        </p>
+        <a class="btn" href="cashier.html">
+          الدخول للكاشي
+        </a>
+      </section>
+
+      <section class="card">
+        <div class="icon">📱</div>
+        <h2>واجهة الحريف</h2>
+        <p>
+          تسجيل الحريف، متابعة حالة الكوموند،
+          واستقبال الإشعار وقت تكون جاهزة.
+        </p>
+        <a class="btn" href="client.html">
+          الدخول للحريف
+        </a>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Restaurant Notify — All rights reserved
+  </footer>
+
+</body>
+</html>
