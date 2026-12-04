@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Notify - الحريف</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #101820;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 430px;
+      background: #1b2935;
+      border: 1px solid #344653;
+      border-radius: 22px;
+      padding: 25px;
+      text-align: center;
+    }
+    .logo { color: #35d39a; font-size: 25px; font-weight: bold; }
+    .subtitle { color: #aab8c2; margin: 10px 0 25px; }
+    h2 { margin-bottom: 8px; }
+    input {
+      width: 100%;
+      padding: 15px;
+      margin: 9px 0;
+      border-radius: 10px;
+      border: 1px solid #435565;
+      background: #101820;
+      color: white;
+      font-size: 16px;
+      text-align: right;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: #35d39a;
+      color: #10221c;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #344653;
+      color: white;
+    }
+    .status {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background: #263b38;
+      border: 1px solid #35d39a;
+      border-radius: 14px;
+    }
+    .number {
+      font-size: 42px;
+      color: #35d39a;
+      font-weight: bold;
+      margin: 12px;
+    }
+    .ready {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #174b39;
+      border: 1px solid #35d39a;
+    }
+    .ready h2 { color: #35d39a; }
+    .note { color: #9eacb7; font-size: 12px; margin-top: 20px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="logo">Restaurant Notify</div>
+    <p class="subtitle">تابع الكوموند متاعك بكل سهولة</p>
+
+    <section id="register">
+      <h2>مرحبا بيك 👋</h2>
+      <p>سجّل معلوماتك باش تتابع طلبك</p>
+      <input id="customerName" type="text" placeholder="اسمك ولقبك">
+      <input id="customerPhone" type="tel" placeholder="رقم التليفون">
+      <button onclick="registerCustomer()">تسجيل</button>
+    </section>
+
+    <section id="orderStatus" class="status">
+      <p>رقم الكوموند متاعك</p>
+      <div class="number" id="orderNumber">---</div>
+      <h3 id="statusText">في انتظار تحضير الكوموند...</h3>
+      <p id="statusDescription">كي تجهز الكوموند، تعلمك الصفحة هاذي.</p>
+
+      <div id="readyBox" class="ready">
+        <h2>🎉 كوموندك حضرت!</h2>
+        <p>تفضل للكاسة واستلم طلبك.</p>
+        <button onclick="confirmNotification()">وصلني التنبيه</button>
+        <p id="confirmationText"></p>
+      </div>
+    </section>
+
+    <p class="note">
+      Restaurant Notify<br>
+      نظام متابعة وتنبيه الحرفاء
+    </p>
+  </main>
+
+  <script>
+    function registerCustomer() {
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+
+      if (!name || !phone) {
+        alert("الرجاء إدخال الاسم ورقم التليفون");
+        return;
+      }
+
+      if (phone.replace(/\D/g, "").length < 8) {
+        alert("تثبت من رقم التليفون");
+        return;
+      }
+
+      // Demo only: registration is not yet saved to a database.
+      const orderNumber = Math.floor(100 + Math.random() * 900);
+
+      document.getElementById("register").classList.add("hidden");
+      document.getElementById("orderStatus").style.display = "block";
+      document.getElementById("orderNumber").textContent = "#" + orderNumber;
+
+      localStorage.setItem("rn_customer_name", name);
+      localStorage.setItem("rn_customer_phone", phone);
+      localStorage.setItem("rn_order_number", orderNumber);
+
+      // Demo only: cashier status is not connected yet.
+    }
+
+    function confirmNotification() {
+      document.getElementById("confirmationText").textContent =
+        "تم تسجيل تأكيدك بنجاح في هذه التجربة.";
+      document.querySelector("#readyBox button").disabled = true;
+      document.querySelector("#readyBox button").textContent = "تم التأكيد ✓";
+    }
+
+    // Demo helper: double-click the order number to preview the ready state.
+    document.getElementById("orderNumber").addEventListener("dblclick", function() {
+      document.getElementById("statusText").textContent = "الكوموند جاهزة";
+      document.getElementById("statusDescription").textContent =
+        "تفضل للكاسة لاستلام طلبك.";
+      document.getElementById("readyBox").style.display = "block";
+    });
+  </script>
+</body>
+</html>
